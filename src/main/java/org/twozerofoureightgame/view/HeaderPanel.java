@@ -149,7 +149,11 @@ public final class HeaderPanel extends JPanel{
         captionLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         // Card value
-        valueLabel.setFont(Theme.VALUE_FONT);
+        if ("Status".equalsIgnoreCase(caption)) {
+            valueLabel.setFont(Theme.VALUE_FONT.deriveFont(16f));
+        } else {
+            valueLabel.setFont(Theme.VALUE_FONT);
+        }
         valueLabel.setForeground(Theme.BUTTON_TEXT_COLOR);
         valueLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
