@@ -45,6 +45,17 @@ public final class ControlPanel extends JPanel{
         styleButton(exportButton);
         styleButton(importButton);
         styleButton(screenshotButton);
+
+        // 新增：给所有按钮添加悬浮提示
+        newGameButton.setToolTipText("Start a brand new 2048 game");
+        undoButton.setToolTipText("Undo your last move");
+        hintButton.setToolTipText("Get the best move suggested by AI");
+        autoPlayButton.setToolTipText("Let AI automatically play the game");
+        pauseButton.setToolTipText("Pause or resume the game");
+        exportButton.setToolTipText("Export current game state");
+        importButton.setToolTipText("Import a saved game state");
+        screenshotButton.setToolTipText("Take a screenshot of the game board");
+
         newGameButton.addActionListener(new java.awt.event.ActionListener(){
             public void actionPerformed(java.awt.event.ActionEvent event){
                 controller.startNewGame();
@@ -172,7 +183,6 @@ public final class ControlPanel extends JPanel{
         button.setBorder(BorderFactory.createEmptyBorder(7,6,7,6));
         button.setMargin(new java.awt.Insets(0,0,0,0));
     }
-
     /**
      * Tints the buttons that are currently meaningful, so that the active mode of
      * the game is obvious without reading the status word.
