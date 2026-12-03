@@ -480,7 +480,13 @@ public final class GameController implements AnimationManager.AnimationCompletio
             applyImportedState(state);
             JOptionPane.showMessageDialog(gameFrame,"Game imported from "+file.getAbsolutePath()+".");
         }catch(IOException exception){
-            JOptionPane.showMessageDialog(gameFrame,"Invalid save file.");
+             JOptionPane.showMessageDialog(
+                gameFrame,
+                "Could not import this file. Check that the file is accessible "
+                    + "and was created using the game's Export button.",
+                "Import Failed",
+                JOptionPane.ERROR_MESSAGE
+            );
         }
     }
     private void applyImportedState(GameState state){
