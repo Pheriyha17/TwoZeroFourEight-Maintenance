@@ -226,6 +226,114 @@ class BoardTest{
         assertEquals(2,mergedCount);
         assertEquals(2,board.getExponentAt(0,0));
     }
+        @Test
+    void aMoveTowardsRightMergesTilesCorrectly(){
+        Board board=boardFrom(
+            2,2,4,0,
+            0,0,0,0,
+            0,0,0,0,
+            0,0,0,0
+        );
+
+        int scoreGained=board.applyMove(Direction.RIGHT);
+
+        assertArrayEquals(new int[]{
+            0,0,4,4,
+            0,0,0,0,
+            0,0,0,0,
+            0,0,0,0
+        },tilesOf(board));
+
+        assertEquals(4,scoreGained);
+    }
+
+    @Test
+    void aMoveTowardsUpMergesTilesAcrossEmptyCells(){
+        Board board=boardFrom(
+            2,0,0,0,
+            0,0,0,0,
+            2,0,0,0,
+            4,0,0,0
+        );
+
+        int scoreGained=board.applyMove(Direction.UP);
+
+        assertArrayEquals(new int[]{
+            4,0,0,0,
+            4,0,0,0,
+            0,0,0,0,
+            0,0,0,0
+        },tilesOf(board));
+
+        assertEquals(4,scoreGained);
+    }
+
+    @Test
+    void aMoveTowardsDownMergesTwoDifferentPairs(){
+        Board board=boardFrom(
+            2,0,0,0,
+            2,0,0,0,
+            4,0,0,0,
+            4,0,0,0
+        );
+
+        int scoreGained=board.applyMove(Direction.DOWN);
+
+        assertArrayEquals(new int[]{
+            0,0,0,0,
+            0,0,0,0,
+            4,0,0,0,
+            8,0,0,0
+        },tilesOf(board));
+
+        assertEquals(12,scoreGained);
+    }
+
+    @Test
+    void equalTilesSeparatedByEmptyCellsCanMerge(){
+        Board board=boardFrom(
+            2,0,2,4,
+            0,0,0,0,
+            0,0,0,0,
+            0,0,0,0
+        );
+
+        int scoreGained=board.applyMove(Direction.LEFT);
+
+        assertArrayEquals(new int[]{
+            4,4,0,0,
+            0,0,0,0,
+            0,0,0,0,
+            0,0,0,0
+        },tilesOf(board));
+
+        assertEquals(4,scoreGained);
+    }
+
+    @Test
+    void twoDifferentPairsInOneRowMergeAndAccumulateScore(){
+        Board board=boardFrom(
+            2,2,4,4,
+            0,0,0,0,
+            0,0,0,0,
+            0,0,0,0
+        );
+
+        int scoreGained=board.applyMove(Direction.LEFT);
+
+        assertArrayEquals(new int[]{
+            4,8,0,0,
+            0,0,0,0,
+            0,0,0,0,
+            0,0,0,0
+        },tilesOf(board));
+
+        assertEquals(12,scoreGained);
+        assertEquals(14,board.countEmptyCells());
+        assertEquals(3,board.getMaximumExponentOnBoard());
+    }
+
+
     private static int[] randomTiles(java.util.Random random){
         int[] tileValues=new int[16];
         for(int index=0;index<16;index++){
