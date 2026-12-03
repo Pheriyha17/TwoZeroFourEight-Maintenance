@@ -13,8 +13,8 @@ import java.awt.RenderingHints;
  *
  * The interface uses a modern blue-grey colour scheme with a light grey
  * background, slate blue board, navy blue buttons and improved text contrast.
- * The original tile colours are retained to preserve visual recognition
- * of different tile values.
+ * The tile colour palette has been redesigned to improve
+ * visual distinction, readability and text contrast.
  */
 public final class Theme{
 
