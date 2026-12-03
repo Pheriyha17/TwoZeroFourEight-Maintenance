@@ -46,10 +46,10 @@ public final class ControlPanel extends JPanel{
         styleButton(importButton);
         styleButton(screenshotButton);
 
-        // 新增：给所有按钮添加悬浮提示
+        // Added: hover tooltips for all buttons
         newGameButton.setToolTipText("Start a brand new 2048 game");
         undoButton.setToolTipText("Undo your last move");
-        hintButton.setToolTipText("Get the best move suggested by AI");
+        hintButton.setToolTipText("Get a recommended move from AI");
         autoPlayButton.setToolTipText("Let AI automatically play the game");
         pauseButton.setToolTipText("Pause or resume the game");
         exportButton.setToolTipText("Export current game state");
