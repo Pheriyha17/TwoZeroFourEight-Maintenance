@@ -29,7 +29,7 @@ public final class GameFrame extends JFrame{
      * @param controller the controller that owns the game
      */
     public GameFrame(GameController controller){
-        super("2048 — Enhanced User Interface");
+        super("2048 — Enhanced UI and Game Controls");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setIconImage(IconLoader.loadApplicationIcon());
         setSize(WINDOW_WIDTH,WINDOW_HEIGHT);
