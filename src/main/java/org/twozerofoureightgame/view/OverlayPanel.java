@@ -314,7 +314,7 @@ public final class OverlayPanel extends JPanel{
             message.trim()
         );
 
-        continueButton.setVisible(allowContinue);
+        continueButton.setVisible(false);
 
         newGameButton.setVisible(false);
         continueButton.setEnabled(false);
@@ -373,6 +373,7 @@ public final class OverlayPanel extends JPanel{
             fadeTimer.stop();
 
             newGameButton.setVisible(true);
+            continueButton.setVisible(victory);
             continueButton.setEnabled(true);
 
             messageCard.revalidate();
